@@ -54,9 +54,21 @@ def download_day(conn, base_url, day):
         if total is None:
             raise PageError(f'No encuentro el total de ventas (id="total-ventas") en la página de {name} del {day}.')
 
+        refunded_tickets = read_field(page, "entradas-reembolsadas")
+        refunded_total = read_field(page, "reembolsos")
+        if (refunded_tickets is None) != (refunded_total is None):
+            missing_field = "entradas-reembolsadas" if refunded_tickets is None else "reembolsos"
+            raise PageError(f'No encuentro el campo de reembolso (id="{missing_field}") en la página de {name} del {day}.')
+
+        net_tickets = parse_int(tickets)
+        net_total = parse_euros(total)
+        if refunded_tickets is not None and refunded_total is not None:
+            net_tickets -= parse_int(refunded_tickets)
+            net_total -= parse_euros(refunded_total)
+
         conn.execute(
             "INSERT OR REPLACE INTO sales (cinema_id, day, tickets, total_eur) VALUES (?, ?, ?, ?)",
-            (cinema_id, day, parse_int(tickets), parse_euros(total)),
+            (cinema_id, day, net_tickets, net_total),
         )
     conn.commit()
     return len(cinemas)
