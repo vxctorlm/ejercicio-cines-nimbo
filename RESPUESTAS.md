@@ -54,8 +54,7 @@ Dejaría pegar el cierre de caja de una semana y mostraría, por cine, la difere
 La probaría con el cierre del 23 al 29 de noviembre.
 
 **Cómo sabrías que ha funcionado:**
-Dejaría pegar el cierre de caja de una semana y mostraría, por cine, la diferencia en entradas e ingresos.
-La probaría con el cierre del 23 al 29 de noviembre.
+Mediría cuánto tarda Administración en cuadrar el informe con la herramienta y cuánto tarda haciéndolo a mano.
 
 ## Notas
 
